@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS Mark VII</title>
+<style>
+:root{--c:#00e5ff;--b:#0a84ff;--g:#22f5a0;--bg:#020b17;--pn:rgba(5,28,48,.72);--ln:rgba(0,229,255,.28);--tx:#a9dff0}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 45%,#07365a 0,#041629 45%,#020b17 85%);color:var(--tx);font:13px 'Segoe UI',Roboto,system-ui,sans-serif;display:flex;flex-direction:column;padding:10px;gap:10px;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(0,229,255,.35) 1px,transparent 1.5px);background-size:90px 90px;opacity:.25;pointer-events:none}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:14px;box-shadow:0 0 18px rgba(0,229,255,.08) inset}
+button,input,select,textarea{font:inherit;color:#d8f7ff}
+.btn{background:rgba(0,229,255,.06);border:1px solid var(--ln);border-radius:9px;padding:6px 11px;cursor:pointer;color:#d8f7ff;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.btn:hover{background:rgba(0,229,255,.18)}.btn.on{border-color:var(--g);color:var(--g);background:rgba(34,245,160,.08)}
+.sm{padding:3px 9px;font-size:11px;color:var(--c)}
+/* header */
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:.25em;color:var(--c);text-shadow:0 0 12px var(--c)}
+.logo:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.sub{letter-spacing:.14em;font-size:11px;color:#7fb9cf}
+.chip{border:1px solid var(--ln);border-radius:20px;padding:4px 12px;font-size:11px;letter-spacing:.1em}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffb703;margin-right:6px}
+.stat{border-left:1px solid var(--ln);padding-left:14px}.stat small{display:block;font-size:9.5px;letter-spacing:.14em;color:#6fa7bd}.stat b{font-size:15px;color:#d8f7ff;letter-spacing:.04em}
+.sp{flex:1}
+/* grid */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:270px 1fr 310px;gap:10px}
+.col{padding:14px;overflow:auto;min-height:0}
+h3{margin:0 0 10px;font-size:13px;letter-spacing:.16em;color:var(--c);display:flex;justify-content:space-between;align-items:center;font-weight:600}
+h4{margin:14px 0 8px;font-size:11px;letter-spacing:.14em;color:#8bc3d8;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:rgba(0,229,255,.04);border:1px solid var(--ln);border-radius:9px;padding:10px;text-align:left;cursor:pointer;font-weight:600;color:#d8f7ff;display:flex;gap:8px;align-items:center;overflow:hidden;text-overflow:ellipsis}
+.tile:hover{background:rgba(0,229,255,.16);box-shadow:0 0 10px rgba(0,229,255,.3)}.tile b{color:var(--c);width:16px;text-align:center}
+.try{font-size:12px;line-height:1.9;color:#7fb9cf}.try span{color:var(--c);cursor:pointer}
+/* centre */
+.ctr{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:10px}
+.stline{display:flex;gap:12px;align-items:center;font-size:12px;letter-spacing:.12em}.stline .chip{color:var(--c);border-color:var(--c);padding:4px 16px}
+.core{position:relative;flex:1;min-height:160px;aspect-ratio:1;max-height:100%;cursor:pointer;display:grid;place-items:center}
+.core canvas{position:absolute;inset:0;width:100%;height:100%}
+.sweep{position:absolute;inset:6%;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,229,255,.28),transparent 22%);animation:sw 6s linear infinite;mask:radial-gradient(circle,transparent 20%,#000 21%)}
+@keyframes sw{to{transform:rotate(360deg)}}
+.lab{position:relative;text-align:center;font-weight:800;letter-spacing:.3em;color:#e9fcff;text-shadow:0 0 10px var(--c)}.lab small{display:block;font-size:10px;letter-spacing:.2em;color:var(--c);margin-top:6px;font-weight:600}
+.chat{width:100%;max-width:640px;height:150px;display:flex;flex-direction:column;padding:10px;gap:6px}
+#chat{flex:1;overflow:auto;font-size:13.5px;line-height:1.45}#chat div{margin-bottom:6px}#chat .u{color:var(--c);font-weight:700;margin-right:8px;font-size:11px;letter-spacing:.1em}#chat .j b{color:#fff}#chat a{color:var(--c);font-weight:700}
+.in{display:flex;gap:6px}.in input{flex:1;background:rgba(0,0,0,.25);border:1px solid var(--ln);border-radius:9px;padding:7px 10px;outline:none}
+/* right */
+.card{background:rgba(0,229,255,.04);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}
+.card small{display:block;font-size:10px;letter-spacing:.14em;color:#8bc3d8;margin-bottom:4px}
+.big{font-size:28px;color:var(--c);font-weight:700}.gps{color:var(--c);font-size:11.5px;margin-top:4px}
+.bar{display:flex;align-items:center;gap:8px;font-size:11px;margin-top:6px}.bar div{flex:1;height:7px;background:#0a2a44;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--c));width:0;transition:width .6s}
+.list{font-size:12.5px}.list .it{display:flex;align-items:center;gap:8px;background:rgba(0,229,255,.04);border:1px solid var(--ln);border-radius:9px;padding:8px 10px;margin-bottom:6px}.list .it span{flex:1}.list .x{color:#ff5d73;cursor:pointer;font-weight:700}
+.none{color:#5f93a8;font-style:italic;font-size:12px}.tmr{color:#ffd166;font-weight:700}
+#nl{font:11px ui-monospace,Consolas,monospace;color:#7fb9cf;max-height:120px;overflow:auto;line-height:1.5}
+/* modal */
+#mod{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:9}#mod.show{display:grid}
+.box{width:min(520px,94vw);max-height:90vh;overflow:auto;padding:18px;background:#041a2e}.box label{display:block;margin:10px 0 4px;font-size:11px;letter-spacing:.1em;color:#8bc3d8}
+.box input[type=text],.box input[type=password],.box select,.box textarea{width:100%;background:#020f1c;border:1px solid var(--ln);border-radius:8px;padding:8px}
+@media(max-width:900px){body{overflow:auto;height:auto}.grid{grid-template-columns:1fr;display:flex;flex-direction:column}.ctr{order:-1}.core{width:min(80vw,340px);flex:none}.col{overflow:visible}.stat{display:none}.sub{display:none}.top{gap:8px}.logo{font-size:17px}}
+</style></head><body>
+<header class="top pn">
+ <div class="logo">J.A.R.V.I.S.</div><div class="sub">MARK VII // NEURAL INTERFACE</div><div class="chip"><i></i>BROWSER MODE</div><div class="sp"></div>
+ <div class="stat"><small>LOCAL TIME</small><b id="clk">--</b></div><div class="stat"><small>DATE</small><b id="dt">--</b></div><div class="stat"><small>POWER</small><b id="bat">--</b></div>
+ <button class="btn on" id="tW">◎ WAKE: ON</button><button class="btn on" id="tS">♪ SFX: ON</button><button class="btn" id="fs">⛶</button><button class="btn" id="cfg">⚙ CONFIG</button>
+</header>
+<div class="grid">
+ <aside class="col pn">
+  <h3>QUICK ACCESS MATRIX <button class="btn sm" id="add">+ ADD</button></h3>
+  <h4>WEB PORTALS &amp; TOOLS</h4><div class="tiles" id="web"></div>
+  <div id="loc"><h4 id="locH"></h4><div class="tiles" id="locT"></div></div>
+  <h4>TRY SAYING</h4>
+  <div class="try" id="try"></div>
+ </aside>
+ <section class="col pn ctr">
+  <div class="stline"><span class="chip" id="chip">OFFLINE</span><span id="vn"></span></div>
+  <div class="core" id="core"><div class="sweep"></div><canvas id="cv" width="700" height="700"></canvas><div class="lab">J.A.R.V.I.S<small id="hint">TAP TO ACTIVATE</small></div></div>
+  <div class="chat pn"><div id="chat"></div><div class="in"><input id="cmd" placeholder="Type a command and press Enter…"><button class="btn" id="run">SEND</button></div></div>
+ </section>
+ <aside class="col pn">
+  <h3>SYSTEM TELEMETRY <button class="btn sm" id="sync">↻ SYNC</button></h3>
+  <div class="card"><small>ATMOSPHERIC / LIVE LOCATION</small><div class="big" id="wt">--</div><div id="wd">Tap SYNC to allow location</div><div class="gps" id="gps"></div>
+   <div class="bar">CPU<div><i id="cpu"></i></div><span id="cpuv">--</span></div><div class="bar">RAM<div><i id="ram"></i></div><span id="ramv">--</span></div></div>
+  <div class="card"><small>GMAIL BASIC INFO</small><div style="display:flex;justify-content:space-between;gap:8px"><div id="ml"><b style="color:#fff">Not connected</b><br>Add OAuth Client ID in Config to connect</div><button class="btn sm" id="lnk">LINK</button></div></div>
+  <h4>ACTIVE TIMERS <button class="btn sm" id="t5">+5M TIMER</button></h4><div class="list" id="tms"></div>
+  <h4>TASKS &amp; NOTES <button class="btn sm" id="cd">CLEAR DONE</button></h4><div class="list" id="tk"></div>
+  <div class="in"><input id="tin" placeholder="Add a task…" style="flex:1;background:rgba(0,0,0,.25);border:1px solid var(--ln);border-radius:9px;padding:7px 10px;outline:none"></div>
+  <h4>NEURAL LOG <button class="btn sm" id="cl">CLEAR</button></h4><div id="nl"></div>
+ </aside>
+</div>
+<div id="mod"><div class="box pn"><h3>CONFIG</h3>
+ <label>GEMINI API KEY (free: aistudio.google.com/apikey)</label><input type="password" id="key">
+ <label>MODEL</label><input type="text" id="model" placeholder="gemini-2.5-flash">
+ <label>VOICE</label><select id="voice"></select>
+ <label><input type="checkbox" id="follow" checked> Stay listening ~9s after answers</label>
+ <label>CONTACTS (name=number, one per line)</label><textarea id="contacts" rows="3" placeholder="mom=919876543210"></textarea>
+ <label>EXTRA ANDROID APPS (name=package)</label><textarea id="apps" rows="2" placeholder="paytm=net.one97.paytm"></textarea>
+ <label>GOOGLE OAUTH CLIENT ID (for Gmail)</label><input type="text" id="gid">
+ <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="sv">SAVE</button><button class="btn" id="cm">CLEAR CHAT MEMORY</button><button class="btn" id="cx">CLOSE</button></div></div></div>
+<script>
+const $=i=>document.getElementById(i),LS=localStorage,J=(k,d)=>{try{return JSON.parse(LS[k])||d}catch(e){return d}},esc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+const UA=navigator.userAgent,isA=/Android/i.test(UA),isW=/Windows/i.test(UA);
+// ---------- tiles
+const WEB=[['Google','⌕','https://www.google.com'],['YouTube','▶','https://www.youtube.com'],['Gmail','✉','https://mail.google.com'],['GitHub','⌘','https://github.com'],['Gemini','✦','https://gemini.google.com'],['ChatGPT','◆','https://chatgpt.com'],['Maps','⚲','https://www.google.com/maps'],['Wikipedia','W','https://www.wikipedia.org'],['Spotify','♪','https://open.spotify.com'],['Calendar','▦','https://calendar.google.com']];
+const AND={whatsapp:'com.whatsapp',camera:'com.motorola.camera3',phone:'com.google.android.dialer',settings:'com.android.settings',calculator:'com.google.android.calculator',photos:'com.google.android.apps.photos',clock:'com.google.android.deskclock','play store':'com.android.vending',instagram:'com.instagram.android',telegram:'org.telegram.messenger',contacts:'com.google.android.contacts',files:'com.google.android.apps.nbu.files',youtube:'com.google.android.youtube',chrome:'com.android.chrome'};
+const WIN=[['Settings','⚙','ms-settings:'],['Calculator','▦','calculator:'],['Paint','✎','ms-paint:'],['VS Code','◇','vscode://']];
+const custom=()=>J('tiles',[]);
+function tiles(){const mk=(a,f)=>a.map((t,i)=>`<button class="tile" data-f="${f}" data-i="${i}"><b>${t[1]}</b>${esc(t[0])}</button>`).join('');
+ $('web').innerHTML=mk([...WEB,...custom()],'w');
+ if(isA){$('locH').textContent='ANDROID APPS';$('locT').innerHTML=Object.keys(AND).slice(0,10).map(k=>`<button class="tile" data-f="a" data-i="${k}"><b>▪</b>${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}
+ else if(isW){$('locH').textContent='WINDOWS APPS';$('locT').innerHTML=mk(WIN,'x')}else $('loc').style.display='none'}
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const f=t.dataset.f,i=t.dataset.i;
+ if(f=='w'){const u=[...WEB,...custom()][i][2];window.open(u,'_blank')}else if(f=='a')location.href=`intent://#Intent;package=${AND[i]};end`;else if(f=='x')location.href=WIN[i][2]});
+$('add').onclick=()=>{const n=prompt('Name for the new shortcut?');if(!n)return;let u=prompt('Web address (https://…)?');if(!u)return;if(!/^https?:/.test(u))u='https://'+u;const c=custom();c.push([n,'★',u]);LS.tiles=JSON.stringify(c);tiles()};
+const TRY=['Open YouTube','What\'s the weather','Set timer 5 minutes','Add task buy milk','Check mail','Navigate to Howrah station','Play lofi music','Send message to mom saying hello','Who is the Prime Minister of India'];
+$('try').innerHTML=TRY.map(t=>`<div>▸ <span data-c="${t}">"${t}"</span></div>`).join('');
+$('try').onclick=e=>{const c=e.target.dataset.c;if(c){activate();run(c.toLowerCase())}};
+// ---------- HUD
+const lag={v:0};let last=performance.now();setInterval(()=>{const n=performance.now();lag.v=lag.v*.7+Math.max(0,n-last-250)*.3;last=n},250);
+function hud(){const d=new Date();$('clk').textContent=d.toLocaleTimeString('en-GB');$('dt').textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+ const c=Math.min(100,Math.round(lag.v*6+(performance.now()%1000>990?1:0)));$('cpu').style.width=c+'%';$('cpuv').textContent=c+'%';
+ const m=performance.memory;if(m){const r=Math.round(m.usedJSHeapSize/m.jsHeapSizeLimit*100);$('ram').style.width=r+'%';$('ramv').textContent=r+'%'}else $('ramv').textContent=navigator.deviceMemory?navigator.deviceMemory+'GB':'n/a';tick()}
+setInterval(hud,1000);
+navigator.getBattery?.().then(b=>{const u=()=>$('bat').innerHTML=Math.round(b.level*100)+'%'+(b.charging?' ⚡':'');u();b.onlevelchange=b.onchargingchange=u});
+const nl=t=>{$('nl').insertAdjacentHTML('beforeend',`<div>[${new Date().toLocaleTimeString('en-GB')}] ${esc(t)}</div>`);$('nl').scrollTop=1e9};
+const chat=(w,h)=>{$('chat').insertAdjacentHTML('beforeend',`<div class="${w}"><span class="u">${w=='u'?'USER &gt;':'JARVIS &gt;'}</span>${w=='u'?esc(h):h}</div>`);$('chat').scrollTop=1e9};
+$('cl').onclick=()=>$('nl').innerHTML='';
+// ---------- reactor
+const cv=$('cv'),x=cv.getContext('2d');let lv=0,a=0,pu=0;
+(function d(){const cx=350,r=330;x.clearRect(0,0,700,700);a+=1.1*(1+lv*2.5);pu+=.05*(1+lv*2.5);const b=Math.sin(pu)*.5+.5;
+const g=x.createRadialGradient(cx,cx,0,cx,cx,r*.6);g.addColorStop(0,`rgba(0,229,255,${.3+.35*lv*b})`);g.addColorStop(1,'rgba(0,229,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cx,r*.6,0,7);x.fill();
+x.lineCap='round';x.shadowColor='#00e5ff';x.shadowBlur=14;
+x.strokeStyle='rgba(10,132,255,.7)';x.lineWidth=2;x.beginPath();x.arc(cx,cx,r,0,7);x.stroke();
+x.strokeStyle='#0a84ff';x.lineWidth=10;for(let i=0;i<4;i++){x.beginPath();x.arc(cx,cx,r*.92,(a*.5+i*90)*Math.PI/180,(a*.5+i*90+60)*Math.PI/180);x.stroke()}
+x.strokeStyle='#00b4ff';x.lineWidth=8;for(let i=0;i<8;i++){x.beginPath();x.arc(cx,cx,r*.8,(-a*.8+i*45)*Math.PI/180,(-a*.8+i*45+28)*Math.PI/180);x.stroke()}
+x.strokeStyle='rgba(0,229,255,.6)';x.lineWidth=2;x.setLineDash([8,10]);x.beginPath();x.arc(cx,cx,r*.68,a*Math.PI/180,a*Math.PI/180+6.2);x.stroke();x.setLineDash([]);
+x.lineWidth=2;for(let i=0;i<90;i++){const t=(i*4+a*.4)*Math.PI/180;x.strokeStyle=`rgba(0,229,255,${.35+.5*((i+Math.floor(pu*4))%9==0)})`;x.beginPath();x.moveTo(cx+r*.58*Math.cos(t),cx+r*.58*Math.sin(t));x.lineTo(cx+r*(.52-.04*lv*b)*Math.cos(t),cx+r*(.52-.04*lv*b)*Math.sin(t));x.stroke()}
+x.strokeStyle='#00e5ff';x.lineWidth=3;x.beginPath();x.arc(cx,cx,r*.47,0,7);x.stroke();x.shadowBlur=0;requestAnimationFrame(d)})();
+// ---------- state / sfx
+let mode='wake',pending=null,on=false,speaking=false,rec,cmdT,wakeOn=J('wakeOn',true),sfx=J('sfx',true);
+const blip=(f=660,l=.08)=>{if(!sfx)return;try{const A=new AudioContext(),o=A.createOscillator(),g=A.createGain();o.connect(g);g.connect(A.destination);o.frequency.value=f;g.gain.value=.12;o.start();o.stop(A.currentTime+l)}catch(e){}};
+const paint=()=>{$('tW').textContent='◎ WAKE: '+(wakeOn?'ON':'OFF');$('tW').classList.toggle('on',wakeOn);$('tS').textContent='♪ SFX: '+(sfx?'ON':'OFF');$('tS').classList.toggle('on',sfx)};paint();
+$('tW').onclick=()=>{wakeOn=!wakeOn;LS.wakeOn=wakeOn;paint();nl('Wake word '+(wakeOn?'enabled':'disabled'));if(wakeOn&&!on)activate();else listen()};
+$('tS').onclick=()=>{sfx=!sfx;LS.sfx=sfx;paint();blip()};
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+function ui(s,h,l){$('chip').textContent=s;$('hint').textContent=h;lv=l;$('chip').style.color=s=='ERROR'?'#ff5d73':'';}
+// ---------- voice out
+let voices=[];const loadV=()=>{voices=speechSynthesis.getVoices();$('voice').innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join('');
+ let i=voices.findIndex(v=>v.name===LS.v);if(i<0)i=voices.findIndex(v=>/en-GB/.test(v.lang)&&/male/i.test(v.name));if(i<0)i=voices.findIndex(v=>/en-(GB|IN)/.test(v.lang));if(i>=0)$('voice').value=i;$('vn').textContent=voices[i]?'MALE VOICE: '+voices[i].name:''};
+speechSynthesis.onvoiceschanged=loadV;loadV();
+function say(t,next='wake',html){mode=next;clearTimeout(cmdT);chat('j',html||esc(t));nl('JARVIS: '+t.slice(0,80));ui('SPEAKING','SPEAKING…',1);speaking=true;try{rec&&rec.abort()}catch(e){}
+ const u=new SpeechSynthesisUtterance(t.replace(/[*#`_]/g,'').slice(0,700)),v=voices[$('voice').value];if(v){u.voice=v;u.lang=v.lang}u.pitch=.85;u.rate=.97;u.onend=u.onerror=()=>{speaking=false;listen()};speechSynthesis.cancel();speechSynthesis.speak(u)}
+function listen(){if(!on||speaking)return;
+ if(mode=='wake'&&!wakeOn){ui('STANDBY','TAP TO SPEAK',0);return}
+ const S={wake:['STANDBY','SAY "JARVIS"',0],cmd:['LISTENING','LISTENING…',1],confirm:['CONFIRM','SAY CONFIRM OR CANCEL',1]}[mode];ui(...S);
+ clearTimeout(cmdT);if(mode!='wake')cmdT=setTimeout(()=>{mode='wake';pending=null;try{rec.abort()}catch(e){}},9000);try{rec.start()}catch(e){}}
+function setup(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){chat('j','Speech recognition needs Chrome.');return false}
+ rec=new SR();rec.lang='en-IN';rec.maxAlternatives=3;
+ rec.onresult=e=>{clearTimeout(cmdT);handle([...e.results[0]].map(r=>r.transcript.toLowerCase().trim()))};
+ rec.onerror=e=>{if(e.error=='not-allowed'||e.error=='service-not-allowed'){on=false;ui('ERROR','MIC BLOCKED',0);chat('u','Microphone blocked (not-allowed). Allow the mic in Chrome site settings, and open this page via localhost.')}};
+ rec.onend=()=>{if(on&&!speaking)setTimeout(listen,250)};return true}
+function activate(){if(on)return;if(!rec&&!setup())return;on=true;try{navigator.wakeLock.request('screen')}catch(e){}blip(880);nl('Systems online');mode='wake';say('JARVIS Mark Seven online. At your service.')}
+$('core').onclick=()=>{if(!on)return activate();speechSynthesis.cancel();speaking=false;mode='cmd';try{rec.abort()}catch(e){};blip(760);setTimeout(listen,200)};
+document.addEventListener('keydown',e=>{if(e.code=='Space'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('core').click()}});
+const WW=['jarvis','jarvas','jarwis','jarvish'];
+function handle(al){const t=al[0];
+ if(mode=='wake'){const h=al.find(s=>WW.some(w=>s.includes(w)));if(!h)return;const w=WW.find(w=>h.includes(w)),r=h.split(w).slice(1).join(w).replace(/^[\s,.!]+/,'');blip(760);r?run(r):say('Yes?','cmd')}
+ else if(mode=='cmd'){let c=t;WW.forEach(w=>{if(c.startsWith(w))c=c.slice(w.length).replace(/^[\s,]+/,'')});run(c)}
+ else{const y=al.some(s=>/confirm|yes|send|go ahead/.test(s)),n=al.some(s=>/cancel|no\b|stop|never mind/.test(s)),p=pending;pending=null;y&&!n&&p?p():say('Cancelled.')}}
+const after=()=>$('follow').checked?'cmd':'wake';
+// ---------- timers
+let timers=J('timers',[]);const saveT=()=>LS.timers=JSON.stringify(timers);
+const fmt=ms=>{ms=Math.max(0,Math.round(ms/1000));const h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60;return(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(s).padStart(2,'0')};
+function tick(){const n=Date.now(),due=timers.filter(t=>t.end<=n);if(due.length){timers=timers.filter(t=>t.end>n);saveT();blip(880,.6);say(due.map(t=>t.label?'Reminder: '+t.label:'Your timer is up.').join(' '))}
+ $('tms').innerHTML=timers.length?timers.map((t,i)=>`<div class="it"><span>⏱ ${esc(t.label||'Timer')}</span><b class="tmr">${fmt(t.end-n)}</b><i class="x" data-t="${i}">✕</i></div>`).join(''):'<div class="none">No active timers. Say "Set timer 5 minutes".</div>'}
+$('tms').onclick=e=>{const i=e.target.dataset.t;if(i!=null){timers.splice(i,1);saveT()}};
+$('t5').onclick=()=>{timers.push({end:Date.now()+3e5,label:''});saveT();nl('Timer +5m')};
+const NUM={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,fifteen:15,twenty:20,thirty:30,forty:40,sixty:60};
+function dur(s){let ms=0;if(/half an hour/.test(s))ms+=18e5;for(const m of s.matchAll(/(\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|sixty)\s*(second|sec|minute|min|hour|hr)s?/g))ms+=(NUM[m[1]]||+m[1])*(/^s/.test(m[2])?1e3:/^m/.test(m[2])?6e4:36e5);return ms}
+// ---------- tasks
+let tasks=J('tasks',[]);const saveK=()=>{LS.tasks=JSON.stringify(tasks);drawK()};
+function drawK(){$('tk').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="it"><input type="checkbox" data-d="${i}" ${t.d?'checked':''}><span style="${t.d?'text-decoration:line-through;opacity:.5':''}">${esc(t.t)}</span><i class="x" data-r="${i}">✕</i></div>`).join(''):'<div class="none">No tasks. Say "Add task buy milk".</div>'}
+$('tk').onclick=e=>{const d=e.target.dataset;if(d.r!=null){tasks.splice(d.r,1);saveK()}else if(d.d!=null){tasks[d.d].d=e.target.checked;saveK()}};
+$('cd').onclick=()=>{tasks=tasks.filter(t=>!t.d);saveK()};
+$('tin').onkeydown=e=>{if(e.key=='Enter'&&e.target.value.trim()){tasks.push({t:e.target.value.trim(),d:false});e.target.value='';saveK()}};drawK();
+// ---------- weather / location
+const W={};const WC={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',80:'Rain showers',81:'Rain showers',82:'Violent showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+function sync(){return new Promise(res=>{if(!navigator.geolocation){$('wd').textContent='Location unavailable';return res()}
+ navigator.geolocation.getCurrentPosition(async p=>{try{const{latitude:la,longitude:lo}=p.coords;
+  const w=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code`)).json();
+  let city='your location';try{const g=await(await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=en`)).json();city=[g.city||g.locality,g.principalSubdivision].filter(Boolean).join(', ')}catch(e){}
+  W.t=w.current.temperature_2m;W.d=WC[w.current.weather_code]||'Unknown';W.c=city;
+  $('wt').textContent=W.t+'°C';$('wd').textContent=W.d+' • '+city;$('gps').textContent=`GPS: ${la.toFixed(4)}, ${lo.toFixed(4)}`;nl('Telemetry synced')}catch(e){$('wd').textContent='Weather service unreachable'}res()},()=>{$('wd').textContent='Location blocked. Allow it in Chrome and tap SYNC.';res()},{timeout:10000})})}
+$('sync').onclick=sync;sync();
+// ---------- gmail
+let tok=null;
+function linkMail(){const id=LS.gid;if(!id)return say('Add your OAuth Client ID in Config to connect Gmail.');
+ const init=()=>google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/gmail.readonly',callback:r=>{if(r.access_token){tok=r.access_token;mail()}}}).requestAccessToken();
+ if(window.google?.accounts)init();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=init;document.head.appendChild(s)}}
+async function mail(){try{const H={headers:{Authorization:'Bearer '+tok}},B='https://gmail.googleapis.com/gmail/v1/users/me/';
+ const l=await(await fetch(B+'labels/INBOX',H)).json(),ls=await(await fetch(B+'messages?labelIds=INBOX&labelIds=UNREAD&maxResults=3',H)).json(),s=[];
+ for(const m of ls.messages||[]){const d=await(await fetch(`${B}messages/${m.id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From`,H)).json(),g=n=>d.payload.headers.find(h=>h.name==n)?.value||'';s.push(esc(g('From').replace(/<.*>/,'').trim())+': '+esc(g('Subject')))}
+ W.mail=l.messagesUnread;W.subs=s;$('ml').innerHTML=`<b style="color:#fff">${l.messagesUnread} unread</b><br>${s.join('<br>')||'Inbox clear'}`;$('lnk').textContent='REFRESH';nl('Gmail synced')}catch(e){$('ml').innerHTML='<b style="color:#fff">Gmail error</b><br>Check Client ID and authorised origin'}}
+$('lnk').onclick=()=>tok?mail():linkMail();
+// ---------- actions
+const pairs=s=>Object.fromEntries((s||'').split('\n').map(l=>l.split('=')).filter(p=>p[1]).map(p=>[p[0].trim().toLowerCase(),p[1].trim()]));
+const contact=n=>{n=n.trim();if(/^[\d\s+-]{6,}$/.test(n))return n.replace(/\D/g,'');const v=pairs(LS.c)[n];return v?v.replace(/\D/g,''):null};
+const go=u=>location.href=u,later=(f,ms=1200)=>setTimeout(f,ms);
+function openWeb(u,n){const w=window.open(u,'_blank');if(!w)chat('j',`Pop-up blocked for ${esc(n)}. <a href="${u}" target="_blank">Click here to open ${esc(n)}</a>`)}
+function run(c){c=c.trim();if(!c)return;chat('u',c);nl('CMD: '+c);ui('THINKING','PROCESSING…',1);let m;
+ if(/^(stop|sleep|go to sleep|thanks|thank you|that's all|never mind)$/.test(c))return say('Standing by.');
+ if(/\b(what('s| is) the time|what time is it|current time)\b/.test(c))return say('It is '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'.',after());
+ if(/\b(what('s| is) (the )?(date|day)|today'?s date|what day)\b/.test(c))return say('Today is '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.',after());
+ if(/\b(weather|temperature)\b/.test(c)){return(W.t!=null?Promise.resolve():sync()).then(()=>say(W.t!=null?`It is ${W.t} degrees Celsius with ${W.d.toLowerCase()} in ${W.c}.`:'I need location access for the weather. Tap SYNC.',after()))}
+ if(/^(check|read|any) (my )?(mail|email|emails|unread)|unread (mail|email)/.test(c)){return tok?mail().then(()=>say(`You have ${W.mail} unread emails.`+(W.subs.length?' Latest: '+W.subs[0].replace(/&amp;/g,'and')+'.':''),after())):say('Gmail is not connected. Add your OAuth Client ID in Config, then tap LINK.')}
+ if(/^(system|status|diagnostics?)( report| status)?$/.test(c))return say(`All systems nominal. CPU ${$('cpuv').textContent}, memory ${$('ramv').textContent}, power ${$('bat').textContent.replace('⚡',' charging')}.`,after());
+ if(m=c.match(/^(?:set (?:a )?)?(?:timer|alarm)(?: for)? (.+)$/)){const ms=dur(m[1]);if(!ms)return say('How long should the timer be?','cmd');timers.push({end:Date.now()+ms,label:''});saveT();return say('Timer set for '+fmt(ms)+'.')}
+ if(m=c.match(/^remind me (?:in|after) (.+?) (?:to|about) (.+)$/)){const ms=dur(m[1]);if(!ms)return say('How long from now?','cmd');timers.push({end:Date.now()+ms,label:m[2]});saveT();return say('I will remind you in '+fmt(ms)+'.')}
+ if(/^(cancel|clear|stop) (all )?(timers?|reminders?)$/.test(c)){timers=[];saveT();return say('All timers cleared.')}
+ if(m=c.match(/^(?:add (?:a )?task|add to (?:my )?(?:list|tasks)|remember(?: that)?|note(?: that)?|make a note)\s*:?\s*(.+)$/)){tasks.push({t:m[1],d:false});saveK();return say('Added to your tasks.',after())}
+ if(/^(what do you remember|read (my )?(notes|tasks)|(show|what are) my (tasks|notes)|my tasks)$/.test(c)){const o=tasks.filter(t=>!t.d);return say(o.length?'You have '+o.length+' open items: '+o.map(t=>t.t).join('. '):'You have no open tasks.',after())}
+ if(/^(clear|delete) (done|completed|my) ?(tasks|notes)?$/.test(c)){tasks=tasks.filter(t=>!t.d);saveK();return say('Completed tasks cleared.')}
+ if(m=c.match(/^(?:send (?:a )?(?:whatsapp )?(?:message|text|sms)|text|message|whatsapp)\s+(?:to\s+)?(.+?)\s+(?:saying that|saying|that says|says|say)\s+(.+)$/)){
+  const n=contact(m[1]);if(!n)return say("I don't have "+m[1]+" in your contacts. Add them in Config.");const wa=c.includes('whatsapp'),body=m[2];
+  pending=()=>{say(wa?'Opening WhatsApp. Tap send.':'Opening messages. Tap send.');later(()=>go(wa?`https://wa.me/${n.length==10?'91'+n:n}?text=${encodeURIComponent(body)}`:`sms:${n}?body=${encodeURIComponent(body)}`),1500)};
+  return say(`Send ${wa?'WhatsApp':'text'} to ${m[1]}: ${body}. Say confirm to send, or cancel.`,'confirm')}
+ if(m=c.match(/^(?:call|dial|phone)\s+(.+)$/)){const n=contact(m[1]);if(!n)return say("I don't have "+m[1]+" in your contacts.");say('Dialing '+m[1]+'.');return later(()=>go('tel:+'+n))}
+ if(m=c.match(/^(?:navigate|directions?|take me|route)(?: to)? (.+)$/)){say('Starting navigation to '+m[1]+'.');const u='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m[1]);return later(()=>isA?go(u):openWeb(u,'Maps'))}
+ if(m=c.match(/^(?:find|show me|where is)\s+(.+?)\s+(?:near me|nearby)$/)||c.match(/^nearby\s+(.+)$/)){say('Searching maps for '+m[1]+'.');return later(()=>openWeb('https://www.google.com/maps/search/'+encodeURIComponent(m[1]+' near me'),'Maps'))}
+ if(m=c.match(/^play (.+?)(?: on youtube)?$/)){say('Playing '+m[1]+' on YouTube.');return later(()=>openWeb('https://www.youtube.com/results?search_query='+encodeURIComponent(m[1]),'YouTube'))}
+ if(m=c.match(/^google (.+)$/)){say('Searching Google.');return later(()=>openWeb('https://www.google.com/search?q='+encodeURIComponent(m[1]),'Google'))}
+ if(m=c.match(/^wikipedia (.+)$/)||c.match(/^(?:wiki) (.+)$/)){say('Opening Wikipedia for '+m[1]+'.');return later(()=>openWeb('https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(m[1]),'Wikipedia'))}
+ if(m=c.match(/^(?:open|launch|start)\s+(?:the\s+)?(.+?)(?:\s+app)?$/)){const n=m[1],all={...AND,...pairs(LS.a)},web=[...WEB,...custom()].find(t=>t[0].toLowerCase()==n),win=isW&&WIN.find(t=>t[0].toLowerCase()==n);
+  if(isA&&all[n]){say('Opening '+n+'.');return later(()=>go(`intent://#Intent;package=${all[n]};end`))}
+  if(win){say('Opening '+n+'.');return later(()=>go(win[2]))}
+  if(web){say('Opening '+web[0]+'.');return later(()=>openWeb(web[2],web[0]))}
+  return say("I don't have "+n+" in the quick access matrix. Use plus add to create a shortcut.",after())}
+ ask(c.replace(/^(search for|search|tell me|ask)\s+/,''))}
+$('run').onclick=()=>{const c=$('cmd').value.trim();if(c){$('cmd').value='';activate();run(c.toLowerCase())}};
+$('cmd').onkeydown=e=>{if(e.key=='Enter')$('run').click()};
+// ---------- Gemini with memory
+let hist=J('hist',[]);
+const sys=()=>`You are JARVIS, Tony Stark's calm, witty, loyal AI butler, running as a voice assistant. Current date and time: ${new Date().toString()}.${W.c?' User location: '+W.c+'.':''} Answer in 1 to 4 short sentences suitable for speech. No markdown, lists or emojis. Use Google Search for current facts. The user's open tasks: ${tasks.filter(t=>!t.d).map(t=>t.t).join('; ')||'none'}.`;
+async function ask(q){const k=LS.k;if(!k)return say('Please add your Gemini key in Config.',after());
+ const msgs=[...hist,{role:'user',parts:[{text:q}]}];
+ for(const g of[true,false]){try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${LS.m||'gemini-2.5-flash'}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({system_instruction:{parts:[{text:sys()}]},contents:msgs,...(g?{tools:[{google_search:{}}]}:{})})});
+  const j=await r.json();if(!r.ok){if(g)continue;return say('Gemini error: '+(j.error?.message||r.status).slice(0,150),after())}
+  const t=j.candidates[0].content.parts.map(p=>p.text||'').join('').trim()||'I found nothing.';hist=[...msgs,{role:'model',parts:[{text:t}]}].slice(-12);LS.hist=JSON.stringify(hist);return say(t,after())}
+  catch(e){if(!g)return say("I couldn't reach Gemini. Check your connection.",after())}}}
+// ---------- config
+$('key').value=LS.k||'';$('model').value=LS.m||'';$('contacts').value=LS.c||'';$('apps').value=LS.a||'';$('gid').value=LS.gid||'';$('follow').checked=LS.f!=='0';
+$('cfg').onclick=()=>$('mod').classList.add('show');$('cx').onclick=()=>$('mod').classList.remove('show');
+$('sv').onclick=()=>{LS.k=$('key').value.trim();LS.m=$('model').value.trim();LS.c=$('contacts').value;LS.a=$('apps').value;LS.gid=$('gid').value.trim();LS.f=$('follow').checked?'1':'0';LS.v=voices[$('voice').value]?.name||'';loadV();$('mod').classList.remove('show');nl('Config saved')};
+$('cm').onclick=()=>{hist=[];LS.hist='[]';nl('Chat memory cleared')};
+tiles();hud();chat('j','Systems standing by. Tap the core or press Space to activate, then say "Jarvis".');ui('OFFLINE','TAP TO ACTIVATE',0);
+</script></body></html>
